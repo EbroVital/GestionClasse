@@ -1,6 +1,6 @@
 -- Base de données pour la gestion d'une classe
 -- Création de la base
--- CREATE DATABASE IF NOT EXISTS gestion_classe CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- CREATE DATABASE IF NOT EXISTS dbclasse CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE dbclasse;
 
 -- ============================================

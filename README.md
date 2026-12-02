@@ -76,10 +76,10 @@ Cela installera automatiquement :
 ### Option B : Via ligne de commande
 ```bash
 # Créer la base de données
-mysql -u root -p -e "CREATE DATABASE gestion_classe CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE DATABASE dbclasse CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # Importer le schéma
-mysql -u root -p gestion_classe < database/schema.sql
+mysql -u root -p dbclasse < database/schema.sql
 ```
 ###  Configurer la connexion
 Éditez le fichier database/connexion.php :
@@ -87,16 +87,16 @@ mysql -u root -p gestion_classe < database/schema.sql
 <?php
 try {
     $connexion = new PDO(
-        "mysql:host=localhost;dbname=gestion_classe;charset=utf8mb4",
-        "root",        // Votre username MySQL
-        "",            // Votre mot de passe MySQL
+        "mysql:host=" . getenv('DB_HOST') . ";port=" . (getenv('DB_PORT') ?: '3306') . ";dbname=" . getenv('DB_DATABASE') . ";charset=utf8mb4",
+        getenv('DB_USERNAME'),
+        getenv('DB_PASSWORD'),
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ]
     );
-} catch(PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
+} catch (PDOException $e) {
+    die("Erreur de connexion à la base de données.");
 }
 ?>
 ```
